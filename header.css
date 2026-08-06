@@ -1,0 +1,154 @@
+/* header.css */
+.main-header {
+    width: 100%;
+    z-index: 9999;
+    padding: 15px 0;
+    transition: all 0.3s ease;
+}
+
+.header-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 5%;
+}
+
+.nav-list {
+    display: flex;
+    list-style: none;
+    gap: 20px;
+    align-items: center;
+}
+
+.logo img {
+    height: 50px;
+    width: auto;
+}
+
+/* --- ESTILO PARA A HOME (Transparente) --- */
+.header-home .main-header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    background: transparent;
+}
+
+.header-home .nav-list a,
+.header-home .social-icon {
+    color: #ffffff; /* Branco para destacar na foto */
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 14px;
+    text-transform: uppercase;
+}
+
+/* --- ESTILO PARA PÁGINAS INTERNAS (Padrão) --- */
+.header-default .main-header {
+    position: relative;
+    background: #ffffff;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.header-default .nav-list a,
+.header-default .social-icon {
+    color: #1e3a8a; /* Azul Atman */
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 14px;
+    text-transform: uppercase;
+}
+
+/* Dropdown */
+.dropdown { position: relative; }
+.dropdown-content {
+    display: none;
+    position: absolute;
+    top: 100%;
+    background: #ffffff;
+    min-width: 180px;
+    border-radius: 8px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    padding: 10px 0;
+}
+.dropdown:hover .dropdown-content { display: block; }
+.dropdown-content a { color: #1e3a8a !important; padding: 10px 20px; display: block; text-transform: none !important; }
+
+/* Menu Mobile */
+@media (max-width: 992px) {
+    .nav-list {
+        display: none;
+        position: fixed;
+        top: 20px; right: 20px; left: 20px;
+        background: #e63946;
+        flex-direction: column;
+        padding: 40px;
+        border-radius: 20px;
+        z-index: 2000;
+    }
+    .nav-list.active { display: flex; }
+    /* --- CORREÇÃO MENU MOBILE --- */
+
+/* Esconde o botão no Desktop */
+.btn-mobile {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 1.8rem;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+@media (max-width: 992px) {
+    .btn-mobile {
+        display: block;
+    }
+
+    /* Ajusta a cor do botão baseado na classe do body */
+    .header-home .btn-mobile { color: #ffffff; }
+    .header-default .btn-mobile { color: #1e3a8a; }
+
+    /* Estilização do Menu que "Aparece" */
+    .nav-list {
+        display: none; /* Escondido por padrão */
+        position: absolute;
+        top: 80px; /* Logo abaixo do header */
+        left: 0;
+        width: 100%;
+        height: auto;
+        background: #1e3a8a; /* Azul Atman em vez de vermelho */
+        flex-direction: column;
+        padding: 30px 0;
+        gap: 0;
+        z-index: 1000;
+        box-shadow: 0 10px 15px rgba(0,0,0,0.1);
+    }
+
+    /* Quando clicado */
+    .nav-list.active {
+        display: flex;
+    }
+
+    .nav-list li {
+        width: 100%;
+        text-align: center;
+        border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .nav-list li a {
+        display: block;
+        padding: 15px;
+        color: #ffffff !important; /* Sempre branco no menu aberto */
+        font-size: 1.1rem;
+    }
+
+    /* Ajuste Dropdown no Mobile */
+    .dropdown-content {
+        position: static;
+        background: #162a63;
+        box-shadow: none;
+        width: 100%;
+    }
+}
+}

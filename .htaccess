@@ -1,0 +1,14 @@
+# Ativar o mecanismo de reescrita de URL
+RewriteEngine On
+
+# 1. Remover a extensão .php da URL (Ex: site.com.br/contato em vez de contato.php)
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME}\.php -f
+RewriteRule ^(.*)$ $1.php [NC,L]
+
+# 2. Forçar HTTPS (Cadeado de Segurança)
+RewriteCond %{HTTPS} off
+RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# 3. Impedir listagem de pastas (Segurança para sua pasta assets)
+Options -Indexes
